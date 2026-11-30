@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "zero-editing",
+    "name": "ZERO EDITING",
     "slug": "zero-editing",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,10 +16,14 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.zeroediting.app"
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "onnxruntime-react-native"
+    ]
   }
 }

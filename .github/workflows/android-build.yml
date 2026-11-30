@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -31,6 +32,15 @@ jobs:
           accept-android-sdk-licenses: true
           log-accepted-android-sdk-licenses: false
 
+      - name: Install Android SDK components
+        run: |
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-37" \
+            "build-tools;37.0.0" \
+            "ndk;27.1.12297006" \
+            "cmake;3.22.1"
+
       - name: Install dependencies
         run: npm ci
 
@@ -42,6 +52,7 @@ jobs:
 
           p = Path("node_modules/onnxruntime-react-native/android/build.gradle")
           s = p.read_text()
+
           pattern = r'\n  if \(VersionNumber\.parse\(REACT_NATIVE_VERSION\).*?\n  }\n'
           updated, count = re.subn(pattern, "\n", s, count=1, flags=re.S)
 

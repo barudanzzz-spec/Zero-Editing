@@ -34,6 +34,24 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Patch ONNX Gradle compatibility
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+
+          p = Path("node_modules/onnxruntime-react-native/android/build.gradle")
+          s = p.read_text()
+          pattern = r'\n  if \(VersionNumber\.parse\(REACT_NATIVE_VERSION\).*?\n  }\n'
+          updated, count = re.subn(pattern, "\n", s, count=1, flags=re.S)
+
+          if count != 1:
+              raise SystemExit("ONNX compatibility block not found; stopping safely")
+
+          p.write_text(updated)
+          print("ONNX Gradle compatibility patch applied")
+          PYTHON
+
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install
 
